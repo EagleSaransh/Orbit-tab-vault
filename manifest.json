@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Orbit — Tab Vault",
+  "short_name": "Orbit",
+  "version": "1.0.0",
+  "description": "Save sets of tabs into folders and reopen them in one go, from the toolbar, the address bar, or a radial wheel on a keyboard shortcut.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Orbit — Tab Vault",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "tabs", "tabGroups", "scripting", "activeTab", "favicon"],
+  "omnibox": { "keyword": "orbit" },
+  "commands": {
+    "open-wheel": {
+      "suggested_key": { "default": "Alt+Shift+O" },
+      "description": "Open the Orbit folder wheel"
+    }
+  }
+}
